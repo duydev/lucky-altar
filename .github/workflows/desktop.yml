@@ -1,0 +1,157 @@
+# Builds the desktop app for Windows, Ubuntu/Linux and macOS.
+# - Push to main (or ci/**) touching the desktop part: packages are under Artifacts of the run.
+# - Tag such as v0.1.0: also creates a GitHub Release with every package.
+# Changes to the web game alone do not trigger it; CI covers those.
+name: Desktop
+
+on:
+  push:
+    branches: [main, 'ci/**']
+    tags: ['v*']
+    paths:
+      - src-tauri/**
+      - packaging/**
+      - web/js/platform/desktop.js
+      - .github/workflows/desktop.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+env:
+  TAURI_CLI: '@tauri-apps/cli@2.13.1'
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        name: Read the version and compare it with the tag
+        run: |
+          version=$(jq -r .version src-tauri/tauri.conf.json)
+          cargo=$(sed -n 's/^version = "\(.*\)"/\1/p' src-tauri/Cargo.toml | head -1)
+          if [ "$version" != "$cargo" ]; then
+            echo "::error::tauri.conf.json says $version but Cargo.toml says $cargo"; exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in tauri.conf.json"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest }
+          # The oldest available Ubuntu: its older glibc lets the app run on more distributions.
+          - { name: linux-x64, os: ubuntu-22.04 }
+          - { name: macos-universal, os: macos-15 }
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf file xdg-utils
+
+      - name: Build Windows (zip)
+        if: runner.os == 'Windows'
+        run: |
+          cargo build --release --locked --manifest-path src-tauri/Cargo.toml
+          mkdir -p out pack/LuckyAltar
+          cp src-tauri/target/release/lucky-altar.exe pack/LuckyAltar/LuckyAltar.exe
+          cp packaging/windows/HUONG-DAN.txt pack/LuckyAltar/
+          (cd pack && 7z a -tzip "../out/LuckyAltar-$VERSION-windows-x64.zip" LuckyAltar)
+
+      - name: Build Linux (deb, AppImage)
+        if: runner.os == 'Linux'
+        run: |
+          npx --yes "$TAURI_CLI" build --bundles deb,appimage -- --locked
+          mkdir -p out
+          cp src-tauri/target/release/bundle/deb/*.deb "out/LuckyAltar-$VERSION-ubuntu-x64.deb"
+          cp src-tauri/target/release/bundle/appimage/*.AppImage "out/LuckyAltar-$VERSION-linux-x64.AppImage"
+
+      - name: Build macOS (dmg for Intel and Apple Silicon)
+        if: runner.os == 'macOS'
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          npx --yes "$TAURI_CLI" build --target universal-apple-darwin --bundles app,dmg -- --locked
+          mkdir -p out
+          app="src-tauri/target/universal-apple-darwin/release/bundle/macos/Lucky Altar.app"
+          codesign --verify --deep --strict "$app"
+          lipo -info "$app/Contents/MacOS/"*
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg "out/LuckyAltar-$VERSION-macos-universal.dmg"
+
+      # Start the real app to make sure it does not crash right away.
+      - name: Smoke test
+        run: |
+          case "$RUNNER_OS" in
+            Windows) pack/LuckyAltar/LuckyAltar.exe & ;;
+            Linux)
+              sudo apt-get install -y --no-install-recommends xvfb dbus-x11 imagemagick x11-apps "./out/LuckyAltar-$VERSION-ubuntu-x64.deb"
+              xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session bash -c 'lucky-altar & p=$!; sleep 12; import -window root smoke.png; kill -0 $p; r=$?; kill $p; exit $r'
+              exit ;;
+            macOS) "src-tauri/target/universal-apple-darwin/release/bundle/macos/Lucky Altar.app/Contents/MacOS/lucky-altar" & ;;
+          esac
+          p=$!
+          sleep 12
+          if [ "$RUNNER_OS" = macOS ]; then screencapture -x smoke.png || true; fi
+          kill -0 $p
+          kill $p
+
+      - name: Smoke test screenshot
+        if: always() && runner.os != 'Windows'
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-${{ matrix.name }}
+          path: smoke.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LuckyAltar-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: LuckyAltar-*
+          path: out
+          merge-multiple: true
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd out && sha256sum LuckyAltar-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "Bàn thờ pixel $GITHUB_REF_NAME" --notes-file packaging/release-notes.md

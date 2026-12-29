@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+# Notepad on older Windows needs CRLF.
+packaging/windows/*.txt text eol=crlf

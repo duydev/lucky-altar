@@ -1,0 +1,10 @@
+name: Góp ý / Idea
+description: Quẻ mới, món đồ mới, tính năng mới
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ý tưởng / Idea
+    validations:
+      required: true

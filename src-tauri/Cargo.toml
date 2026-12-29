@@ -1,0 +1,27 @@
+[package]
+name = "lucky-altar"
+version = "0.1.0"
+description = "Bàn thờ pixel, widget nổi trên màn hình"
+license = "MIT"
+repository = "https://github.com/duydev/lucky-altar"
+publish = false
+edition = "2021"
+
+[build-dependencies]
+tauri-build = "2.8"
+
+[dependencies]
+# custom-protocol: always embed web/ in the binary, so plain `cargo build` works without the Tauri CLI.
+# macos-private-api: needed for transparent windows on macOS; no effect elsewhere.
+tauri = { version = "2.13", features = ["tray-icon", "custom-protocol", "macos-private-api"] }
+tauri-plugin-autostart = "2.7"
+tauri-plugin-single-instance = "2.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
+panic = "abort"

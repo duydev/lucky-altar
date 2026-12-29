@@ -1,0 +1,24 @@
+{
+  "name": "lucky-altar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bàn thờ Thần Tài - Ông Địa pixel art: web page and floating desktop widget",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "prettier --check . && eslint . && node --test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Bàn thờ Thần Tài – Ông Địa: thắp nhang, gõ mõ, xin quẻ</title>
+    <meta
+      name="description"
+      content="Thắp nén nhang, gõ vài tiếng mõ, xin một quẻ vui. Bàn thờ pixel nhỏ xinh để xả căng thẳng, chơi ngay trên trình duyệt."
+    />
+    <link rel="icon" href="sprites/ic_bell.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#120c17" />
+    <!-- Social previews need absolute URLs. On a new domain, update canonical, og:url, og:image and twitter:image. -->
+    <link rel="canonical" href="https://lucky-altar.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="Bàn thờ pixel" />
+    <meta property="og:title" content="Bàn thờ Thần Tài – Ông Địa: thắp nhang, gõ mõ, xin quẻ" />
+    <meta
+      property="og:description"
+      content="Thắp nén nhang, gõ vài tiếng mõ, xin một quẻ vui. Bàn thờ pixel nhỏ xinh để xả căng thẳng, chơi ngay trên trình duyệt."
+    />
+    <meta property="og:url" content="https://lucky-altar.pages.dev/" />
+    <meta property="og:image" content="https://lucky-altar.pages.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bàn thờ Thần Tài - Ông Địa vẽ pixel art" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bàn thờ Thần Tài – Ông Địa: thắp nhang, gõ mõ, xin quẻ" />
+    <meta
+      name="twitter:description"
+      content="Thắp nén nhang, gõ vài tiếng mõ, xin một quẻ vui. Bàn thờ pixel nhỏ xinh để xả căng thẳng, chơi ngay trên trình duyệt."
+    />
+    <meta name="twitter:image" content="https://lucky-altar.pages.dev/og.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/web.css" />
+    <link rel="stylesheet" href="css/desktop.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>Công đức <b id="cd">0</b></span
+        ><span>Chuỗi <b id="streak">0</b> ngày</span>
+      </header>
+      <div id="stage">
+        <canvas
+          id="cv"
+          width="320"
+          height="320"
+          role="img"
+          aria-label="Bàn thờ Thần Tài và Ông Địa"
+        ></canvas>
+        <div id="plaque" aria-hidden="true"><i>VẠN</i><i>SỰ</i><i>NHƯ</i><i>Ý</i></div>
+        <div id="hots"></div>
+        <div id="fx" aria-live="polite"></div>
+      </div>
+      <button id="reopen" hidden>Mở lại bàn thờ</button>
+      <footer id="lit"></footer>
+      <p class="credit">
+        Made with
+        <svg viewBox="0 0 9 8" role="img" aria-label="love" shape-rendering="crispEdges">
+          <path
+            fill="#E45D42"
+            d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"
+          />
+          <path fill="#F7B9B8" d="M1 1h2v1H2v1H1z" />
+        </svg>
+        by <a href="https://duydev.io.vn" target="_blank" rel="noopener">Nhật Duy</a>
+      </p>
+    </main>
+    <div id="toast" role="status"></div>
+    <dialog id="dlg">
+      <button id="dlgClose" aria-label="Đóng">✕</button>
+      <div id="dlgBody"></div>
+    </dialog>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

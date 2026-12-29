@@ -1,0 +1,23 @@
+﻿BÀN THỜ PIXEL - bản Windows
+
+CÀI ĐẶT
+1. Giải nén vào một thư mục cố định, ví dụ Documents\LuckyAltar.
+2. Mở LuckyAltar.exe. Không cần cài đặt gì thêm.
+
+Nếu Windows hiện "Windows protected your PC": app chưa có chữ ký số nên bị
+cảnh báo. Nếu bạn tin nguồn gửi file, bấm More info, rồi Run anyway.
+
+Nếu không mở được: máy có thể thiếu Microsoft Edge WebView2 Runtime
+(Windows 11 và đa số máy Windows 10 đã có sẵn). Tải tại trang chính thức:
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+CÁCH DÙNG
+- Kéo: nắm chỗ nào trên bàn thờ cũng được.
+- Đưa chuột vào để hiện hàng nút: ghim, đổi cỡ, ẩn...
+- Nhấp phải vào bàn thờ: Cài đặt (luôn nổi trên cùng, khởi động cùng máy).
+- Nút X chỉ ẩn xuống khay hệ thống. Nhấp trái biểu tượng con cóc để gọi lại,
+  nhấp phải rồi chọn Thoát để tắt hẳn.
+
+GỠ BỎ
+Tắt "Khởi động cùng máy" trong Cài đặt, chọn Thoát, rồi xoá thư mục này.
+Dữ liệu nằm ở thư mục vn.io.duydev.lucky-altar trong %APPDATA% và %LOCALAPPDATA%.

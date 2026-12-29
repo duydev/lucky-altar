@@ -1,0 +1,23 @@
+name: Báo lỗi / Bug report
+description: Có gì đó chạy sai
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra? / What happened?
+      description: Kèm các bước để gặp lại lỗi, và ảnh chụp nếu có.
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: Bản nào? / Which version?
+      options: [Web, Windows, Linux, macOS]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Hệ điều hành, trình duyệt / OS and browser
+      placeholder: Ubuntu 24.04, GNOME (Wayland)
