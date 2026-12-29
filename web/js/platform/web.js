@@ -16,22 +16,37 @@ const DESKTOP_ONLY = new Set(['pin', 'minus', 'plus', 'close']);
 
 const root = document.documentElement;
 let view;
+/** Invisible element as tall as the smallest viewport (svh). */
+let probe;
+let fittedFor = '';
 let sky;
 let bar;
 /** CSS pixels per art pixel. */
 let scale = 1;
 
+/** Height that stays put while Safari slides its bars or the page is pulled to reload. */
+const stableHeight = () => probe.offsetHeight || innerHeight;
+const viewportKey = () => `${root.clientWidth}x${stableHeight()}`;
+
+/** Resizes the altar only for a real change: rotation or a new window size. */
+function onResize() {
+  if (viewportKey() === fittedFor) paintSky();
+  else fit();
+}
+
 function fit() {
+  fittedFor = viewportKey();
   const viewportWidth = root.clientWidth;
   const dpr = devicePixelRatio || 1;
   // Phone held sideways: the toolbar goes next to the altar instead of below it.
-  const wide = viewportWidth > innerHeight * 1.15 && innerHeight < 600;
+  const viewportHeight = stableHeight();
+  const wide = viewportWidth > viewportHeight * 1.15 && viewportHeight < 600;
   root.classList.toggle('wide', wide);
 
   const main = $('main');
   const style = getComputedStyle(main);
   const width = viewportWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-  const height = innerHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const height = viewportHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   const others = [$('header'), bar, $('#lit'), $('.site')];
   const used = others.reduce((sum, el) => sum + el.offsetHeight, 32);
   const freeWidth = wide ? width - 250 : width;
@@ -111,10 +126,14 @@ export const web = {
     sky.id = 'sky';
     sky.setAttribute('aria-hidden', 'true');
     document.body.prepend(sky);
+    probe = document.createElement('div');
+    probe.id = 'probe';
+    probe.setAttribute('aria-hidden', 'true');
+    document.body.append(probe);
     bar = createToolbar(runAction);
     view.after(bar);
 
-    addEventListener('resize', fit);
+    addEventListener('resize', onResize);
     setInterval(paintSky, 500); // stars twinkle
     fit();
     document.fonts?.ready.then(fit);

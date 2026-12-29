@@ -193,9 +193,12 @@ function draw(t) {
 
 export function startScene() {
   let last = 0;
+  let drawnWidth = 0;
   const frame = (t) => {
-    if (t - last > FRAME_MS) {
+    // A resized canvas is blank: draw it in this same frame instead of waiting for the next one.
+    if (t - last > FRAME_MS || canvas.width !== drawnWidth) {
       last = t;
+      drawnWidth = canvas.width;
       if (!stage.hidden) draw(t);
     }
     requestAnimationFrame(frame);

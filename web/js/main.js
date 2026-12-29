@@ -10,4 +10,8 @@ greetNewDay();
 updateHud();
 platform.init({ runAction });
 setInterval(updateHud, 1000); // incense burns out on its own
-loadSprites().then(startScene);
+// The page stays hidden until the saved numbers, the pictures and the font are in (see base.css).
+Promise.all([loadSprites(), document.fonts.ready]).then(() => {
+  startScene();
+  document.body.classList.remove('loading');
+});

@@ -4,7 +4,9 @@ import { $, SCENE_SIZE } from '../dom.js';
 export function fitCanvas(devicePixelsPerArtPixel, limit = Infinity) {
   const canvas = $('#cv');
   const multiple = Math.min(limit, Math.max(1, Math.ceil(devicePixelsPerArtPixel - 0.01)));
-  canvas.width = canvas.height = SCENE_SIZE * multiple;
+  // Setting the size wipes the canvas, even to the same value.
+  const size = SCENE_SIZE * multiple;
+  if (canvas.width !== size) canvas.width = canvas.height = size;
   const exact = Math.abs(devicePixelsPerArtPixel - multiple) < 0.02;
   canvas.style.imageRendering = exact ? 'pixelated' : 'auto';
 }

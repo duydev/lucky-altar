@@ -6,6 +6,7 @@ Thay đổi mới ghi vào mục Unreleased. Phần này được hiện cho ng�
 
 ## [Unreleased]
 
+- Bản web: sửa lỗi bàn thờ chớp tắt, co giãn khi kéo để tải lại, và giật hình lúc mở trang.
 - Bản web: hiện số phiên bản và mã commit ở chân trang.
 - Bản web: thêm trang hướng dẫn chơi, trang tải app desktop và link GitHub.
 - Bản web: bỏ các nút chỉ dùng cho bản desktop (ghim, thu nhỏ, phóng to, ẩn bàn thờ).

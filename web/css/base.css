@@ -325,3 +325,15 @@ dd {
 .credit {
   display: none;
 }
+
+/* Nothing half loaded: js/main.js removes the class when ready. Shown anyway after a few seconds in
+   case a file never arrives. */
+.loading main {
+  visibility: hidden;
+  animation: reveal 0s 4s forwards;
+}
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}

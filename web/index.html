@@ -40,12 +40,54 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/web.css" />
     <link rel="stylesheet" href="css/desktop.css" />
+    <link rel="modulepreload" href="js/actions.js" />
+    <link rel="modulepreload" href="js/audio.js" />
+    <link rel="modulepreload" href="js/background.js" />
+    <link rel="modulepreload" href="js/build.js" />
+    <link rel="modulepreload" href="js/content.js" />
+    <link rel="modulepreload" href="js/dialog.js" />
+    <link rel="modulepreload" href="js/dom.js" />
+    <link rel="modulepreload" href="js/effects.js" />
+    <link rel="modulepreload" href="js/hud.js" />
+    <link rel="modulepreload" href="js/platform/bridge.js" />
+    <link rel="modulepreload" href="js/platform/canvas.js" />
+    <link rel="modulepreload" href="js/platform/desktop.js" />
+    <link rel="modulepreload" href="js/platform/index.js" />
+    <link rel="modulepreload" href="js/platform/updates.js" />
+    <link rel="modulepreload" href="js/platform/web.js" />
+    <link rel="modulepreload" href="js/scene.js" />
+    <link rel="modulepreload" href="js/screens.js" />
+    <link rel="modulepreload" href="js/sprites.js" />
+    <link rel="modulepreload" href="js/state.js" />
+    <link rel="modulepreload" href="js/version.js" />
+    <link rel="preload" as="image" href="sprites/shrine.png" />
+    <link rel="preload" as="image" href="sprites/than_tai.png" />
+    <link rel="preload" as="image" href="sprites/ong_dia.png" />
+    <link rel="preload" as="image" href="sprites/bat_huong.png" />
+    <link rel="preload" as="image" href="sprites/ong_xam.png" />
+    <link rel="preload" as="image" href="sprites/the_xam.png" />
+    <link rel="preload" as="image" href="sprites/mo.png" />
+    <link rel="preload" as="image" href="sprites/dui_mo.png" />
+    <link rel="preload" as="image" href="sprites/tay_lay.png" />
+    <link rel="preload" as="image" href="sprites/binh_hoa.png" />
+    <link rel="preload" as="image" href="sprites/mam_qua.png" />
+    <link rel="preload" as="image" href="sprites/chan_den.png" />
+    <link rel="preload" as="image" href="sprites/ban_tra.png" />
+    <link rel="preload" as="image" href="sprites/khay_nuoc.png" />
+    <link rel="preload" as="image" href="sprites/coc_vang.png" />
+    <link rel="preload" as="image" href="sprites/ic_shop.png" />
+    <link rel="preload" as="image" href="sprites/ic_grid.png" />
+    <link rel="preload" as="image" href="sprites/ic_pin.png" />
+    <link rel="preload" as="image" href="sprites/ic_rocket.png" />
+    <link rel="preload" as="image" href="sprites/ic_minus.png" />
+    <link rel="preload" as="image" href="sprites/ic_plus.png" />
+    <link rel="preload" as="image" href="sprites/ic_bell.png" />
+    <link rel="preload" as="image" href="sprites/ic_close.png" />
   </head>
-  <body>
+  <body class="loading">
     <main>
       <header>
-        <span>Công đức <b id="cd">0</b></span
-        ><span>Chuỗi <b id="streak">0</b> ngày</span>
+        <span>Công đức <b id="cd"></b></span><span>Chuỗi <b id="streak"></b> ngày</span>
       </header>
       <div id="stage">
         <canvas

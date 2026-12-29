@@ -1,8 +1,18 @@
 /* Web page. js/platform/web.js adds the "web" class to <html>. */
 .web body {
   display: block;
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: hidden;
+}
+#probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
 }
 .web #sky {
   position: fixed;
@@ -14,7 +24,7 @@
 }
 .web main {
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   justify-content: center;
   gap: 8px;
   padding: max(8px, env(safe-area-inset-top)) env(safe-area-inset-right)
