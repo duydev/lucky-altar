@@ -205,5 +205,4 @@ function daily(){const t=today();if(S.day===t)return;const y=new Date(Date.now()
   setTimeout(()=>toast(`Chào ngày mới, tặng 10 công đức. Chuỗi ${S.streak} ngày.`),400)}
 daily();hud();setInterval(hud,1000);
 fit();load.then(()=>requestAnimationFrame(loop));
-window.__banTho={ACT,get S(){return S}};
 })();
