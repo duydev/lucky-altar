@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bàn thờ pixel</title>
+<meta name="claude:search" content="Bàn thờ Thần Tài - Ông Địa vẽ pixel art, chơi trên trình duyệt. Lạy, gõ mõ, thắp nhang, xin quẻ vui, rung chuông và tích công đức. Game thư giãn trên bàn làm việc.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><span>Công đức <b id="cd">0</b></span><span>Chuỗi <b id="streak">0</b> ngày</span></header>
+  <div id="stage">
+    <canvas id="cv" width="320" height="320" role="img" aria-label="Bàn thờ Thần Tài và Ông Địa"></canvas>
+    <div id="plaque" aria-hidden="true"><i>VẠN</i><i>SỰ</i><i>NHƯ</i><i>Ý</i></div>
+    <div id="hots"></div>
+    <div id="fx" aria-live="polite"></div>
+  </div>
+  <button id="reopen" hidden>Mở lại bàn thờ</button>
+  <footer id="lit"></footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><button id="dlgClose" aria-label="Đóng">✕</button><div id="dlgBody"></div></dialog>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
