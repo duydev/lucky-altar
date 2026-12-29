@@ -151,6 +151,14 @@
   text-shadow: 0 1px 2px #000;
 }
 
+/* which build is being served */
+#version {
+  font-size: 11px;
+  color: #9a87a8;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 /* credit line */
 .web .credit {
   display: flex;

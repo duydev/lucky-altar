@@ -1,8 +1,10 @@
 // Web page: scales the altar to the window, moves the toolbar into HTML and lets the sky fill the page.
 import { paintBackground, painter } from '../background.js';
+import { COMMIT } from '../build.js';
 import { $, SCENE_SIZE } from '../dom.js';
 import { TOOLBAR } from '../sprites.js';
 import { equipped } from '../state.js';
+import { VERSION } from '../version.js';
 import { fitCanvas } from './canvas.js';
 
 /** Visible part of the scene: skips the strip kept for the desktop toolbar and the empty sides. */
@@ -99,6 +101,7 @@ export const web = {
 
   init({ runAction }) {
     root.classList.add('web');
+    $('#version').textContent = COMMIT ? `v${VERSION} · ${COMMIT}` : `v${VERSION}`;
     const stage = $('#stage');
     view = document.createElement('div');
     view.id = 'view';

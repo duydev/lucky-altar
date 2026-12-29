@@ -16,6 +16,7 @@ const FILES = {
   'package-lock.json': /^( {2,6}"version": ")[^"]+(",\n(?: {2}"lockfileVersion"| {6}"license"))/gm,
   'src-tauri/Cargo.toml': /^(\[package\]\nname = "lucky-altar"\nversion = ")[^"]+(")/m,
   'src-tauri/Cargo.lock': /^(name = "lucky-altar"\nversion = ")[^"]+(")/m,
+  'web/js/version.js': /^(export const VERSION = ')[^']+(')/m,
 };
 
 const path = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));

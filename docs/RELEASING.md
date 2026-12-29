@@ -2,7 +2,7 @@
 
 ## Web
 
-Cloudflare Pages tự xuất bản thư mục `web/` mỗi khi `main` có commit mới. Không có lệnh build. Nếu dùng tên miền khác, sửa các URL trong `web/index.html`.
+Cloudflare Pages tự xuất bản thư mục `web/` mỗi khi `main` có commit mới. Lệnh build duy nhất là `node tools/stamp.js`, ghi mã commit vào `web/js/build.js` để hiện ở chân trang. Nếu dùng tên miền khác, sửa các URL trong `web/index.html`.
 
 ## Desktop
 
