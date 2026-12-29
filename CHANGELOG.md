@@ -6,6 +6,7 @@ Thay đổi mới ghi vào mục Unreleased. Phần này được hiện cho ng�
 
 ## [Unreleased]
 
+- Bản web: thêm trang hướng dẫn chơi, trang tải app desktop và link GitHub.
 - Bản web: bỏ các nút chỉ dùng cho bản desktop (ghim, thu nhỏ, phóng to, ẩn bàn thờ).
 
 ## [0.1.0] - 2026-12-29

@@ -30,7 +30,7 @@ function fit() {
   const style = getComputedStyle(main);
   const width = viewportWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   const height = innerHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-  const others = [$('header'), bar, $('#lit'), $('.credit')];
+  const others = [$('header'), bar, $('#lit'), $('.site')];
   const used = others.reduce((sum, el) => sum + el.offsetHeight, 32);
   const freeWidth = wide ? width - 250 : width;
   const freeHeight = wide ? height : height - used;

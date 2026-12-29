@@ -130,6 +130,27 @@
   font-size: 12px;
 }
 
+/* links to the other pages, above the credit line */
+.site {
+  display: none;
+}
+.web .site {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.links {
+  display: flex;
+  gap: 18px;
+}
+.links a {
+  color: #fff0d2;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 0;
+  text-shadow: 0 1px 2px #000;
+}
+
 /* credit line */
 .web .credit {
   display: flex;
@@ -148,10 +169,13 @@
   font-weight: 600;
   padding: 6px 0;
 }
-.web.wide .credit {
+.web.wide .site {
   grid-column: 2;
   grid-row: 5;
   justify-self: center;
+}
+.web.wide .credit,
+.web.wide .links a {
   font-size: 12px;
 }
 
@@ -168,6 +192,7 @@
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
+.web .links a,
 .web .credit a {
   -webkit-touch-callout: default;
 }

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Tải app Bàn thờ pixel cho máy tính</title>
+    <meta
+      name="description"
+      content="Tải Bàn thờ pixel cho Windows, macOS và Linux, kèm cách mở lần đầu."
+    />
+    <link rel="icon" href="sprites/ic_bell.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#24192f" />
+    <link rel="canonical" href="https://lucky-altar.pages.dev/tai-app" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="Bàn thờ pixel" />
+    <meta property="og:title" content="Tải app Bàn thờ pixel cho máy tính" />
+    <meta
+      property="og:description"
+      content="Tải Bàn thờ pixel cho Windows, macOS và Linux, kèm cách mở lần đầu."
+    />
+    <meta property="og:url" content="https://lucky-altar.pages.dev/tai-app" />
+    <meta property="og:image" content="https://lucky-altar.pages.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav aria-label="Trang">
+        <a href="./">← Về bàn thờ</a><a href="huong-dan.html">Hướng dẫn</a
+        ><a href="tai-app.html" aria-current="page">Tải app</a
+        ><a href="https://github.com/duydev/lucky-altar" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <main>
+        <h1>Tải app cho máy tính</h1>
+        <p>Bàn thờ nổi ngay trên màn hình máy tính như một món đồ nhỏ để bàn. Miễn phí.</p>
+        <p class="note" id="phone" hidden>
+          Bạn đang xem bằng điện thoại hoặc máy tính bảng. App chỉ dành cho máy tính (Windows,
+          macOS, Linux). Trên điện thoại, bạn cứ <a href="./">chơi bản web</a>.
+        </p>
+        <p class="note" id="status" role="status">Đang xem có bản tải chưa…</p>
+        <noscript
+          ><p class="note">
+            Trang cần JavaScript để lấy link tải. Bạn có thể xem tại
+            <a href="https://github.com/duydev/lucky-altar/releases">GitHub Releases</a>.
+          </p></noscript
+        >
+        <div id="systems">
+          <section data-os="windows">
+            <h2>Windows 10 và 11</h2>
+            <div class="files">
+              <span class="button soon" data-asset="windows-x64-setup.exe"
+                >Bộ cài (.exe) (sắp có)</span
+              ><span class="button soon" data-asset="windows-x64.zip"
+                >Bản không cần cài (.zip) (sắp có)</span
+              >
+            </div>
+            <ol>
+              <li>
+                Bộ cài: mở file rồi làm theo, app tự cập nhật được. Bản zip: giải nén vào một thư
+                mục rồi mở <code>LuckyAltar.exe</code>.
+              </li>
+              <li>
+                Nếu hiện “Windows protected your PC”, bấm <b>More info</b>, rồi <b>Run anyway</b>.
+              </li>
+            </ol>
+            <p class="note">
+              Không mở được thì máy có thể thiếu
+              <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a
+              >.
+            </p>
+          </section>
+          <section data-os="mac">
+            <h2>macOS (chip Intel và Apple)</h2>
+            <div class="files">
+              <span class="button soon" data-asset="macos-universal.dmg"
+                >Tải cho Mac (.dmg) (sắp có)</span
+              >
+            </div>
+            <ol>
+              <li>Mở file <code>.dmg</code>, kéo app vào <b>Applications</b>.</li>
+              <li>Mở app một lần. Máy sẽ chặn, bạn đóng thông báo.</li>
+              <li>
+                Vào <b>System Settings → Privacy &amp; Security</b>, kéo xuống, bấm
+                <b>Open Anyway</b>.
+              </li>
+            </ol>
+            <p class="note">
+              Bản macOS mới được kiểm tra tự động là mở được, chưa có người dùng thử kỹ.
+            </p>
+          </section>
+          <section data-os="linux">
+            <h2>Linux</h2>
+            <div class="files">
+              <span class="button soon" data-asset="ubuntu-x64.deb"
+                >Ubuntu, Debian (.deb) (sắp có)</span
+              ><span class="button soon" data-asset="linux-x64.AppImage"
+                >Bản khác (.AppImage) (sắp có)</span
+              >
+            </div>
+            <ol>
+              <li>
+                Ubuntu 22.04 hoặc Debian 12 trở lên: mở Terminal ở thư mục vừa tải, chạy
+                <code>sudo apt install ./LuckyAltar-*.deb</code>
+              </li>
+              <li>
+                AppImage: chạy <code>chmod +x LuckyAltar-*.AppImage</code> rồi
+                <code>./LuckyAltar-*.AppImage</code>
+              </li>
+            </ol>
+            <p class="note">
+              Bản Linux mới được kiểm tra tự động là mở được, chưa có người dùng thử kỹ.
+            </p>
+          </section>
+        </div>
+        <section>
+          <h2>Vì sao máy cảnh báo?</h2>
+          <p>
+            App <b>chưa được ký số</b>, nên hệ điều hành không biết ai làm ra nó. Mã nguồn công khai
+            trên <a href="https://github.com/duydev/lucky-altar">GitHub</a>. Chỉ tải từ trang này
+            hoặc từ GitHub Releases, đừng mở file người khác chuyển tay.
+          </p>
+          <p class="note">App giữ điểm riêng, không lấy điểm từ bản web.</p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="js/download.js"></script>
+  </body>
+</html>
