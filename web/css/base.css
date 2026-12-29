@@ -196,8 +196,7 @@ button {
   font: inherit;
   cursor: pointer;
 }
-dialog button,
-#reopen {
+dialog button {
   background: #22453e;
   color: #fff4bd;
   border: 2px solid #d69a32;

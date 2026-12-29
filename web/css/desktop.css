@@ -29,8 +29,7 @@
 .desktop header b {
   font-size: 13px;
 }
-.desktop footer,
-.desktop #reopen {
+.desktop footer {
   display: none;
 }
 .desktop.clear dialog::backdrop {

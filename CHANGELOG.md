@@ -6,6 +6,8 @@ Thay đổi mới ghi vào mục Unreleased. Phần này được hiện cho ng�
 
 ## [Unreleased]
 
+- Bản web: bỏ các nút chỉ dùng cho bản desktop (ghim, thu nhỏ, phóng to, ẩn bàn thờ).
+
 ## [0.1.0] - 2026-12-29
 
 - Bản web: thắp nhang, gõ mõ, lạy, xin quẻ, châm trà, cóc ngậm tiền, cửa hàng, sổ công đức.

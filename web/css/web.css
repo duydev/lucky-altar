@@ -35,9 +35,6 @@
   overflow: hidden;
   flex: none;
 }
-.web #view:has(#stage[hidden]) {
-  display: none;
-}
 .web #stage {
   flex: none;
 }
@@ -93,13 +90,6 @@
     transform: rotate(12deg);
   }
 }
-/* large screens: one row of buttons */
-@media (min-width: 700px) and (min-height: 600px) {
-  #bar {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    width: min(680px, 100% - 16px);
-  }
-}
 /* phone held sideways */
 .web.wide main {
   display: grid;
@@ -127,11 +117,9 @@
 .web.wide #bar {
   grid-column: 2;
   grid-row: 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 234px;
   gap: 6px;
-}
-.web.wide #bar span {
-  display: none;
 }
 .web.wide #bar button {
   min-height: 48px;
@@ -140,10 +128,6 @@
   grid-column: 2;
   grid-row: 4;
   font-size: 12px;
-}
-.web.wide #reopen {
-  grid-column: 1;
-  grid-row: 3;
 }
 
 /* credit line */

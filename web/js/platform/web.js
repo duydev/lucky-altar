@@ -9,13 +9,13 @@ import { fitCanvas } from './canvas.js';
 const CROP = { x: 8, y: 30, width: 304, height: 290 };
 /** Where the floor starts, in scene coordinates. */
 const GROUND = 300;
-const ZOOM = { key: 'banTho.web', min: 0.6, max: 1, step: 0.1 };
+/** Buttons that only make sense for a floating window: the page already fits the screen by itself. */
+const DESKTOP_ONLY = new Set(['pin', 'minus', 'plus', 'close']);
 
 const root = document.documentElement;
 let view;
 let sky;
 let bar;
-let zoomFactor = 1;
 /** CSS pixels per art pixel. */
 let scale = 1;
 
@@ -34,7 +34,7 @@ function fit() {
   const used = others.reduce((sum, el) => sum + el.offsetHeight, 32);
   const freeWidth = wide ? width - 250 : width;
   const freeHeight = wide ? height : height - used;
-  scale = Math.max(0.6, Math.min(freeWidth / CROP.width, freeHeight / CROP.height)) * zoomFactor;
+  scale = Math.max(0.6, Math.min(freeWidth / CROP.width, freeHeight / CROP.height));
 
   view.style.width = `${CROP.width * scale}px`;
   view.style.height = `${CROP.height * scale}px`;
@@ -74,7 +74,7 @@ function paintSky() {
 function createToolbar(runAction) {
   const nav = document.createElement('nav');
   nav.id = 'bar';
-  for (const { action, label } of TOOLBAR) {
+  for (const { action, label } of TOOLBAR.filter((item) => !DESKTOP_ONLY.has(item.action))) {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', label);
@@ -90,18 +90,12 @@ function createToolbar(runAction) {
   return nav;
 }
 
-function setHidden(hidden) {
-  $('#stage').hidden = hidden;
-  $('#reopen').hidden = !hidden;
-}
-
 export const web = {
   toolbarInScene: false,
   openSettings: null,
   toolbarVisible: () => false,
   sceneHasBackground: () => false,
   isPinned: () => false,
-  togglePin: () => 'Ghim nổi trên màn hình là việc của bản desktop. Bản web chưa ghim được.',
 
   init({ runAction }) {
     root.classList.add('web');
@@ -117,38 +111,10 @@ export const web = {
     bar = createToolbar(runAction);
     view.after(bar);
 
-    try {
-      zoomFactor = Number(localStorage.getItem(ZOOM.key)) || 1;
-    } catch {
-      // Storage is blocked: start at full size.
-    }
-    $('#reopen').addEventListener('click', () => {
-      setHidden(false);
-      fit();
-    });
     addEventListener('resize', fit);
     setInterval(paintSky, 500); // stars twinkle
     fit();
     document.fonts?.ready.then(fit);
-  },
-
-  zoom(direction) {
-    const wanted = Math.min(ZOOM.max, Math.max(ZOOM.min, zoomFactor + direction * ZOOM.step));
-    const next = Math.round(wanted * 10) / 10;
-    if (next === zoomFactor) return false;
-    zoomFactor = next;
-    try {
-      localStorage.setItem(ZOOM.key, String(zoomFactor));
-    } catch {
-      // Not remembered, still applied.
-    }
-    fit();
-    return true;
-  },
-
-  hide() {
-    setHidden(true);
-    $('#reopen').focus();
   },
 
   backgroundPicked: paintSky,
