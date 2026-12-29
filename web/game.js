@@ -1,11 +1,16 @@
 (()=>{
 const KEY='banTho.v1', DUR=5*60*1000, W=320;
+// Bản desktop (Tauri) dùng chung mã này; trên web thì TAURI là undefined.
+const TAURI=window.__TAURI__, win=TAURI?.window.getCurrentWindow(), HEAD=30;
+if(TAURI){document.documentElement.classList.add('desktop');
+  SHOP.unshift({id:'bg-none',slot:'bg',name:'Nền trong suốt',gia:0,val:'none'})}
 const $=s=>document.querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d'), stage=$('#stage');
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const DEF={cd:0,tong:0,lay:0,mo:0,nhang:[0,0,0],queDay:'',seen:[],toad:0,tea:0,chuong:0,
   owned:['bg-night','sm-white','fl-orange'],eq:{bg:'bg-night',smoke:'sm-white',flame:'fl-orange',lantern:''},
-  streak:0,day:'',sound:true,zoom:0};
+  streak:0,day:'',sound:true,zoom:0,pin:true};
+if(TAURI)DEF.eq.bg='bg-none';
 let S=structuredClone(DEF);
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S={...S,...v,eq:{...S.eq,...v.eq}}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -44,6 +49,7 @@ const glitter=(x,y,n=10)=>{for(let i=0;i<n;i++)sparks.push({x:x+(Math.random()-.
 
 function background(t){
   const k=eq('bg').val;
+  if(k==='none'){ctx.clearRect(0,0,W,W);return}
   if(k==='night'){px('#24192f',0,0,W,W);for(let i=0;i<40;i++){const x=(i*97)%316,y=(i*53)%200;px((t/700+i)%7<1?'#FFF4BD':'#5a4a70',x,y)}
     for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(x*x+y*y<=44&&(x-4)*(x-4)+(y+2)*(y+2)>34)px('#F8D5A1',20+x,50+y)}
   else if(k==='wood'){px('#3A2326',0,0,W,W);for(let x=0;x<W;x+=32){px('#24151B',x,0,2,W);for(let y=(x*7)%23;y<W;y+=46)px('#572D2A',x+6,y,18,2)}}
@@ -139,13 +145,14 @@ const ACT={
   od(){say(215,108,LOI.od[Math.floor(Math.random()*LOI.od.length)]);glitter(217,150,5)},
   shop(){showShop()},
   grid(){showBook()},
-  pin(){toast('Ghim nổi trên màn hình là việc của bản desktop. Demo web chưa ghim được.')},
+  pin(){if(!win){toast('Ghim nổi trên màn hình chỉ có ở bản desktop.');return}
+    S.pin=!S.pin;save();win.setAlwaysOnTop(S.pin);toast(S.pin?'Đã ghim: bàn thờ luôn nằm trên cùng.':'Đã bỏ ghim.')},
   rocket(){if(now()<FX.rocket)return;if(S.cd<30){sfx.no();toast('Khai trương tốn 30 công đức. Gom thêm chút nữa.');return}
     S.cd-=30;save();hud();FX.rocket=now()+1200;sfx.rocket();setTimeout(deploy,1200)},
   minus(){zoom(-1)},
   plus(){zoom(1)},
   bell(){FX.bell=now()+900;sfx.chuong();if(Date.now()-S.chuong>15000){S.chuong=Date.now();gain(2,230,40)}},
-  close(){stage.hidden=true;$('#reopen').hidden=false;$('#reopen').focus()},
+  close(){if(win){win.hide();return}stage.hidden=true;$('#reopen').hidden=false;$('#reopen').focus()},
 };
 
 /* ---------- hộp thoại ---------- */
@@ -172,19 +179,30 @@ body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   else if(d.que)showQue(+d.que);
   else if('sound' in d){S.sound=!S.sound;save();showBook()}
   else if('reset' in d){open('<h2>Xoá hết công đức?</h2><p>Điểm, quẻ và đồ đã mua sẽ mất, không lấy lại được.</p><p class="row"><button data-yes>Xoá</button><button data-no>Thôi</button></p>')}
-  else if('yes' in d){S={...structuredClone(DEF),sound:S.sound,zoom:S.zoom};save();daily();hud();dlg.close()}
+  else if('yes' in d){S={...structuredClone(DEF),sound:S.sound,zoom:S.zoom,pin:S.pin};save();daily();hud();dlg.close()}
   else if('no' in d)showBook()});
 $('#dlgClose').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 /* ---------- cỡ ---------- */
-function fit(){const dpr=devicePixelRatio||1,aw=document.documentElement.clientWidth-8,ah=innerHeight-110;
+function fit(){const dpr=devicePixelRatio||1,aw=TAURI?screen.availWidth:document.documentElement.clientWidth-8,ah=TAURI?screen.availHeight-HEAD:innerHeight-110;
   const max=Math.max(1,Math.floor(Math.min(aw,ah)*dpr/W));
   const min=Math.max(1,Math.ceil(dpr*.9));
-  let k=S.zoom||max;k=Math.min(Math.max(k,Math.min(min,max)),max);
+  // desktop mặc định cỡ nhỏ cho ra dáng widget, web thì to hết cỡ
+  let k=S.zoom||(TAURI?Math.round(dpr):max);k=Math.min(Math.max(k,Math.min(min,max)),max);
   // màn hình quá hẹp: thu theo bề ngang để không bị tràn
   const css=Math.min(k*W/dpr,aw);
-  stage.style.width=css+'px';cv.width=cv.height=W*k;return {k,max,min}}
+  stage.style.width=css+'px';cv.width=cv.height=W*k;
+  if(win)resizeWin(Math.ceil(css),Math.ceil(css)+HEAD);
+  return {k,max,min}}
+// đổi cỡ cửa sổ rồi kéo vào trong màn hình nếu bị tràn
+async function resizeWin(w,h){
+  await win.setSize(new TAURI.dpi.LogicalSize(w,h));
+  const [m,p]=await Promise.all([TAURI.window.currentMonitor(),win.outerPosition()]);if(!m)return;
+  const f=m.scaleFactor,area=m.workArea||m;
+  const clamp=(v,lo,len,size)=>Math.round(Math.max(lo,Math.min(v,lo+len-size)));
+  const x=clamp(p.x,area.position.x,area.size.width,w*f),y=clamp(p.y,area.position.y,area.size.height,h*f);
+  if(x!==p.x||y!==p.y)await win.setPosition(new TAURI.dpi.PhysicalPosition(x,y))}
 function zoom(d){const {k,max,min}=fit();const n=Math.min(Math.max(k+d,Math.min(min,max)),max);
   if(n===k){toast(d>0?'Màn hình này hết chỗ phóng to rồi.':'Nhỏ nhất rồi.');return}S.zoom=n;save();fit()}
 addEventListener('resize',fit);
@@ -203,6 +221,10 @@ $('#reopen').onclick=()=>{stage.hidden=false;$('#reopen').hidden=true};
 function daily(){const t=today();if(S.day===t)return;const y=new Date(Date.now()-864e5);
   S.streak=S.day===`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`?S.streak+1:1;S.day=t;S.cd+=10;S.tong+=10;save();
   setTimeout(()=>toast(`Chào ngày mới, tặng 10 công đức. Chuỗi ${S.streak} ngày.`),400)}
+if(win){win.setAlwaysOnTop(S.pin);
+  // kéo cửa sổ: giữ chuột ở bất kỳ chỗ nào không phải nút
+  for(const el of [$('header'),stage])el.addEventListener('mousedown',e=>{if(e.button===0&&!e.target.closest('.hot'))win.startDragging()});
+  addEventListener('contextmenu',e=>e.preventDefault())}
 daily();hud();setInterval(hud,1000);
 fit();load.then(()=>requestAnimationFrame(loop));
 })();

@@ -11,11 +11,20 @@ Bàn thờ Thần Tài - Ông Địa pixel art 16-bit, làm cho vui: lạy, gõ 
   `python3 tools/build_sprites.py source web/sprites`
 - `docs/design/`: ảnh concept đã duyệt và [bảng 32 màu](docs/design/palette.md).
 
+## Bản desktop (Windows, macOS, Linux)
+
+- Chạy thử: `cd desktop && npm ci && npm run dev` (cần Rust và [các thư viện Tauri yêu cầu](https://v2.tauri.app/start/prerequisites/)).
+- Đóng gói bằng GitHub Actions: workflow **Desktop**, chạy khi bấm tay, gắn tag `desktop-v*` hoặc đẩy nhánh `desktop-build/*`. File cài nằm ở mục Artifacts của lần chạy.
+- File cài **chưa ký số**. Windows: bấm *More info* rồi *Run anyway*. macOS: mở một lần, sau đó vào *System Settings > Privacy & Security* bấm *Open Anyway*.
+- Cửa sổ nền trong suốt, kéo ở bảng điểm hoặc chỗ không có nút. Nút X ẩn xuống khay hệ thống (mở app lần nữa cũng hiện lại).
+- Linux: trên Wayland, ghim trên cùng và nhớ vị trí có thể không hoạt động.
+- Dữ liệu bản desktop lưu riêng, không đồng bộ với bản web.
+
 ## Kế hoạch
 
 1. **Asset:** tạo bằng ChatGPT, sau đó chuẩn hoá và ghép sprite. Đã có.
 2. **Web demo:** lạy, gõ mõ, thắp nhang, xin quẻ, điểm, chuông. Dữ liệu lưu trên máy. Đã có trong `web/`.
-3. **Desktop widget:** ưng demo thì bọc bằng Tauri thành cửa sổ nổi trên màn hình. Chưa làm.
+3. **Desktop widget:** bọc bằng Tauri thành cửa sổ nổi trên màn hình. Đã có trong `desktop/`, dùng chung mã `web/`.
 
 ## Nguyên tắc
 
