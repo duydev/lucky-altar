@@ -57,7 +57,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEFGNjBFQ0YwMTVBREJBODYKUldTR3VxMFY4T3hncjJITkIwRXBkWXIyWDh4L2pWT2d2SFNtOGdNWURBQXJ0ZXI4RTJDNDMyN1cK",
       "endpoints": ["https://github.com/duydev/lucky-altar/releases/latest/download/latest.json"],
       "windows": {
         "installMode": "passive"

@@ -19,7 +19,9 @@ A pixel-art altar to Thần Tài and Ông Địa, the Vietnamese gods of wealth 
 - **Settings:** right-click the altar to toggle always-on-top, start at login and the daily check for new versions on GitHub.
 - **Tray:** left-click brings the altar back; right-click opens a menu with transparency, about and quit.
 
-Tested on Windows 10. The code supports Linux and macOS but **has not been run there yet**; [reports](https://github.com/duydev/lucky-altar/issues) are very welcome.
+**Download:** [latest release](https://github.com/duydev/lucky-altar/releases/latest) for Windows, Ubuntu/Linux and macOS.
+
+Tested by hand on Windows 10. On Linux and macOS only an automated check confirms that the app starts; [reports](https://github.com/duydev/lucky-altar/issues) are very welcome.
 
 ## Run from source
 

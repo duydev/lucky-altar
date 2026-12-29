@@ -19,7 +19,9 @@ Bàn thờ Thần Tài - Ông Địa pixel art, làm cho vui: thắp nhang, gõ 
 - **Cài đặt:** nhấp phải vào bàn thờ để bật/tắt luôn nổi trên cùng, khởi động cùng máy và tự tìm bản mới (mỗi ngày hỏi GitHub một lần).
 - **Khay hệ thống:** nhấp trái để gọi bàn thờ lên; nhấp phải để mở menu, đổi nền trong suốt, xem giới thiệu hoặc thoát.
 
-Đã chạy thử trên Windows 10. Code có hỗ trợ Linux và macOS nhưng **chưa được chạy thử**, rất cần người dùng hai hệ này [báo kết quả](https://github.com/duydev/lucky-altar/issues).
+**Tải về:** [bản mới nhất](https://github.com/duydev/lucky-altar/releases/latest) cho Windows, Ubuntu/Linux và macOS.
+
+Đã dùng thử kỹ trên Windows 10. Trên Linux và macOS mới kiểm tra tự động là app mở được, nên rất cần người dùng hai hệ này [báo kết quả](https://github.com/duydev/lucky-altar/issues).
 
 ## Chạy từ mã nguồn
 
