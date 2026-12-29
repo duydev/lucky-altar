@@ -16,8 +16,8 @@ Bàn thờ Thần Tài - Ông Địa pixel art, làm cho vui: thắp nhang, gõ 
 
 - **Kéo:** nắm chỗ nào trên bàn thờ cũng được.
 - **Hàng nút:** hiện khi đưa chuột vào. Đinh ghim bật/tắt luôn nổi trên cùng, +/− đổi cỡ, X ẩn xuống khay.
-- **Cài đặt:** nhấp phải vào bàn thờ để bật/tắt luôn nổi trên cùng và khởi động cùng máy.
-- **Khay hệ thống:** nhấp trái để gọi bàn thờ lên; nhấp phải để mở menu, đổi nền trong suốt hoặc thoát.
+- **Cài đặt:** nhấp phải vào bàn thờ để bật/tắt luôn nổi trên cùng, khởi động cùng máy và tự tìm bản mới (mỗi ngày hỏi GitHub một lần).
+- **Khay hệ thống:** nhấp trái để gọi bàn thờ lên; nhấp phải để mở menu, đổi nền trong suốt, xem giới thiệu hoặc thoát.
 
 Đã chạy thử trên Windows 10. Code có hỗ trợ Linux và macOS nhưng **chưa được chạy thử**, rất cần người dùng hai hệ này [báo kết quả](https://github.com/duydev/lucky-altar/issues).
 
@@ -48,7 +48,7 @@ cargo run --release --manifest-path src-tauri/Cargo.toml
 | `tests/`     | Test cho phần JavaScript                        |
 | `packaging/` | File đi kèm bản phát hành                       |
 
-Chi tiết hơn: [kiến trúc](docs/ARCHITECTURE.md), [bảng màu](docs/design/palette.md), [cách phát hành](docs/RELEASING.md).
+Chi tiết hơn: [kiến trúc](docs/ARCHITECTURE.md), [bảng màu](docs/design/palette.md), [cách phát hành](docs/RELEASING.md), [lịch sử thay đổi](CHANGELOG.md).
 
 ## Đóng góp
 
@@ -56,4 +56,4 @@ Thêm quẻ, sửa lời, vẽ đồ mới hay báo lỗi đều được. Xem [
 
 ## Giấy phép
 
-[MIT](LICENSE). Ảnh gốc trong `source/` được tạo bằng ChatGPT rồi chuẩn hoá bằng script trong repo. Font [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) tải từ Google Fonts, theo giấy phép riêng (SIL OFL).
+[MIT](LICENSE). Ảnh gốc trong `source/` được tạo bằng ChatGPT rồi chuẩn hoá bằng script trong repo. Font [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) tải từ Google Fonts, theo giấy phép riêng (SIL OFL). Bản desktop có kèm các thư viện mã nguồn mở khác; danh sách và giấy phép nằm trong file `THIRD_PARTY_LICENSES.txt` của mỗi bản phát hành.

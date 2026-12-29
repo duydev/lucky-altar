@@ -16,8 +16,8 @@ A pixel-art altar to Thần Tài and Ông Địa, the Vietnamese gods of wealth 
 
 - **Move:** drag it by any part of the altar.
 - **Toolbar:** appears on hover. The pin toggles always-on-top, +/− resize, X hides to the tray.
-- **Settings:** right-click the altar to toggle always-on-top and start at login.
-- **Tray:** left-click brings the altar back; right-click opens a menu with transparency and quit.
+- **Settings:** right-click the altar to toggle always-on-top, start at login and the daily check for new versions on GitHub.
+- **Tray:** left-click brings the altar back; right-click opens a menu with transparency, about and quit.
 
 Tested on Windows 10. The code supports Linux and macOS but **has not been run there yet**; [reports](https://github.com/duydev/lucky-altar/issues) are very welcome.
 
@@ -43,4 +43,4 @@ cargo run --release --manifest-path src-tauri/Cargo.toml
 
 ## License
 
-[MIT](LICENSE). The images in `source/` were made with ChatGPT and normalised by the script in this repository. The [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) font is loaded from Google Fonts under its own license (SIL OFL).
+[MIT](LICENSE). The images in `source/` were made with ChatGPT and normalised by the script in this repository. The [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) font is loaded from Google Fonts under its own license (SIL OFL). The desktop app includes other open source libraries; each release lists them with their licenses in `THIRD_PARTY_LICENSES.txt`.

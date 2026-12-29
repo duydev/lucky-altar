@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Lỗ hổng bảo mật / Security vulnerability
+    url: https://github.com/duydev/lucky-altar/blob/main/SECURITY.md
+    about: Đừng mở issue công khai. Xem cách báo riêng. / Please do not open a public issue.

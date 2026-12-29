@@ -98,3 +98,40 @@
   padding: 6px 10px;
   bottom: 6px;
 }
+
+/* about dialog */
+.about {
+  text-align: center;
+}
+.about img {
+  width: 112px;
+  image-rendering: pixelated;
+}
+.about h2 {
+  margin: 8px 0 0;
+}
+.about .made {
+  margin: 12px 0 4px;
+}
+.about svg {
+  width: 14px;
+  height: 12px;
+  vertical-align: -1px;
+}
+.about a {
+  color: #ffe38a;
+  font-weight: 600;
+}
+
+/* update dialog */
+.notes {
+  margin: 10px 0;
+  max-height: 120px;
+  overflow: auto;
+  white-space: pre-line;
+  font-size: 13px;
+  color: #e3ae72;
+}
+.about [data-update-check] {
+  margin-top: 12px;
+}

@@ -9,6 +9,7 @@
 mod commands;
 mod settings;
 mod tray;
+mod updater;
 mod window;
 
 use std::{thread, time::Duration};
@@ -32,12 +33,19 @@ fn main() {
             window::show(app)
         }))
         .plugin(tauri_plugin_autostart::Builder::new().build())
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
+            commands::check_update,
             commands::drag,
             commands::get_autostart,
             commands::get_settings,
+            commands::get_version,
             commands::hide,
+            commands::install_update,
+            commands::open_link,
             commands::set_autostart,
+            commands::set_check_updates,
             commands::set_pinned,
             commands::set_transparent,
             commands::zoom,

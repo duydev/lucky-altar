@@ -35,15 +35,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: v
-        name: Read the version and compare it with the tag
+        name: Check the version, the tag and the signing key
+        env:
+          HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
         run: |
-          version=$(jq -r .version src-tauri/tauri.conf.json)
-          cargo=$(sed -n 's/^version = "\(.*\)"/\1/p' src-tauri/Cargo.toml | head -1)
-          if [ "$version" != "$cargo" ]; then
-            echo "::error::tauri.conf.json says $version but Cargo.toml says $cargo"; exit 1
-          fi
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in tauri.conf.json"; exit 1
+          version=$(node tools/version.js check)
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match version $version"; exit 1
+            fi
+            if [ -z "$(jq -r .plugins.updater.pubkey src-tauri/tauri.conf.json)" ] || [ "$HAS_KEY" != true ]; then
+              echo "::error::Releases need an update signing key. See docs/RELEASING.md"; exit 1
+            fi
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -62,6 +65,10 @@ jobs:
           - { name: macos-universal, os: macos-15 }
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      # Only releases are signed for the updater.
+      RELEASE_CONFIG: ${{ github.ref_type == 'tag' && '--config src-tauri/tauri.release.conf.json' || '' }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ github.ref_type == 'tag' && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ github.ref_type == 'tag' && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
     defaults:
       run:
         shell: bash
@@ -74,39 +81,56 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf file xdg-utils
 
-      - name: Build Windows (zip)
+      - name: Build Windows (installer, zip)
         if: runner.os == 'Windows'
         run: |
-          cargo build --release --locked --manifest-path src-tauri/Cargo.toml
+          npx --yes "$TAURI_CLI" build --bundles nsis $RELEASE_CONFIG -- --locked
           mkdir -p out pack/LuckyAltar
           cp src-tauri/target/release/lucky-altar.exe pack/LuckyAltar/LuckyAltar.exe
-          cp packaging/windows/HUONG-DAN.txt pack/LuckyAltar/
+          cp packaging/windows/HUONG-DAN.txt LICENSE pack/LuckyAltar/
+          python tools/third_party_licenses.py pack/LuckyAltar/THIRD_PARTY_LICENSES.txt
           (cd pack && 7z a -tzip "../out/LuckyAltar-$VERSION-windows-x64.zip" LuckyAltar)
+          for f in src-tauri/target/release/bundle/nsis/*-setup.exe*; do
+            cp "$f" "out/LuckyAltar-$VERSION-windows-x64-setup.exe${f##*-setup.exe}"
+          done
 
       - name: Build Linux (deb, AppImage)
         if: runner.os == 'Linux'
         run: |
-          npx --yes "$TAURI_CLI" build --bundles deb,appimage -- --locked
+          npx --yes "$TAURI_CLI" build --bundles deb,appimage $RELEASE_CONFIG -- --locked
           mkdir -p out
           cp src-tauri/target/release/bundle/deb/*.deb "out/LuckyAltar-$VERSION-ubuntu-x64.deb"
-          cp src-tauri/target/release/bundle/appimage/*.AppImage "out/LuckyAltar-$VERSION-linux-x64.AppImage"
+          for f in src-tauri/target/release/bundle/appimage/*.AppImage*; do
+            cp "$f" "out/LuckyAltar-$VERSION-linux-x64.AppImage${f##*.AppImage}"
+          done
 
       - name: Build macOS (dmg for Intel and Apple Silicon)
         if: runner.os == 'macOS'
         run: |
           rustup target add x86_64-apple-darwin aarch64-apple-darwin
-          npx --yes "$TAURI_CLI" build --target universal-apple-darwin --bundles app,dmg -- --locked
+          npx --yes "$TAURI_CLI" build --target universal-apple-darwin --bundles app,dmg $RELEASE_CONFIG -- --locked
           mkdir -p out
           app="src-tauri/target/universal-apple-darwin/release/bundle/macos/Lucky Altar.app"
           codesign --verify --deep --strict "$app"
           lipo -info "$app/Contents/MacOS/"*
           cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg "out/LuckyAltar-$VERSION-macos-universal.dmg"
+          if [ -n "$RELEASE_CONFIG" ]; then
+            cp "$app.tar.gz" "out/LuckyAltar-$VERSION-macos-universal.app.tar.gz"
+            cp "$app.tar.gz.sig" "out/LuckyAltar-$VERSION-macos-universal.app.tar.gz.sig"
+          fi
 
       # Start the real app to make sure it does not crash right away.
       - name: Smoke test
         run: |
           case "$RUNNER_OS" in
-            Windows) pack/LuckyAltar/LuckyAltar.exe & ;;
+            Windows)
+              # Install silently. updater.rs relies on uninstall.exe to recognise an installed copy.
+              MSYS_NO_PATHCONV=1 "./out/LuckyAltar-$VERSION-windows-x64-setup.exe" /S
+              dir="$LOCALAPPDATA/Lucky Altar"
+              for i in $(seq 30); do [ -f "$dir/uninstall.exe" ] && break; sleep 1; done
+              ls "$dir"
+              test -f "$dir/uninstall.exe"
+              "$dir/lucky-altar.exe" & ;;
             Linux)
               sudo apt-get install -y --no-install-recommends xvfb dbus-x11 imagemagick x11-apps "./out/LuckyAltar-$VERSION-ubuntu-x64.deb"
               xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session bash -c 'lucky-altar & p=$!; sleep 12; import -window root smoke.png; kill -0 $p; r=$?; kill $p; exit $r'
@@ -149,9 +173,16 @@ jobs:
           pattern: LuckyAltar-*
           path: out
           merge-multiple: true
+      - name: Collect library licenses
+        run: python3 tools/third_party_licenses.py out/THIRD_PARTY_LICENSES.txt
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          version=${GITHUB_REF_NAME#v}
+          node tools/update-manifest.js out "$version"
+          rm out/*.sig # their contents are now in latest.json
           (cd out && sha256sum LuckyAltar-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "Bàn thờ pixel $GITHUB_REF_NAME" --notes-file packaging/release-notes.md
+          { node tools/version.js notes "$version"; echo; cat packaging/release-notes.md; } > notes.md
+          prerelease=$([[ "$version" == *-* ]] && echo --prerelease || true)
+          gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "Bàn thờ pixel $GITHUB_REF_NAME" --notes-file notes.md $prerelease

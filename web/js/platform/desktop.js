@@ -1,7 +1,9 @@
 // Floating desktop widget: talks to the window code in src-tauri/.
 import { closeDialog, dialogBody, isDialogOpen, openDialog } from '../dialog.js';
 import { $, SCENE_SIZE } from '../dom.js';
+import { call } from './bridge.js';
 import { fitCanvas } from './canvas.js';
+import { startUpdateChecks } from './updates.js';
 
 /** Height of the counter strip under the scene. Must match HUD_HEIGHT in src-tauri/src/window.rs. */
 const HUD_HEIGHT = 34;
@@ -9,10 +11,10 @@ const HUD_HEIGHT = 34;
 const DRAG_THRESHOLD = 5;
 
 const root = document.documentElement;
-const call = (command, args) => window.__TAURI__.core.invoke(command, args);
 
 let pinned = true;
 let transparent = true;
+let checkUpdates = false; // until the settings arrive
 let hovered = false;
 
 function fit() {
@@ -23,7 +25,7 @@ function fit() {
 
 /** The window side owns these settings. The tray, the pin icon and the dialog all follow them. */
 function applySettings(settings) {
-  ({ pinned, transparent } = settings);
+  ({ pinned, transparent, check_updates: checkUpdates } = settings);
   root.classList.toggle('clear', transparent);
   const button = $('.hot[data-act=pin]');
   if (button) {
@@ -39,6 +41,7 @@ const option = (name) => $(`[data-opt=${name}]`, dialogBody);
 async function refreshSettings() {
   if (!option('pinned')) return;
   option('pinned').checked = pinned;
+  option('updates').checked = checkUpdates;
   const autostart = await call('get_autostart');
   // The dialog may have moved on to another screen while waiting.
   if (option('autostart')) option('autostart').checked = autostart;
@@ -53,12 +56,48 @@ function openSettings() {
   openDialog(`<h2>Cài đặt</h2>
     ${optionRow('pinned', 'Luôn nổi trên cùng', 'Không bị cửa sổ khác che mất')}
     ${optionRow('autostart', 'Khởi động cùng máy', 'Tự mở bàn thờ khi bật máy')}
-    <p class="fail" role="alert"></p>`);
+    ${optionRow('updates', 'Tự tìm bản mới', 'Mỗi ngày hỏi GitHub một lần')}
+    <p class="fail" role="alert"></p>
+    <p class="row"><button data-about>Giới thiệu</button></p>`);
   return refreshSettings();
 }
 
+async function openAbout() {
+  const version = await call('get_version');
+  // Same heart as the credit line of the web page.
+  const heart = $('.credit svg').outerHTML;
+  openDialog(`<div class="about">
+    <img src="sprites/coc_vang.png" alt="">
+    <h2>Bàn thờ pixel</h2>
+    <p class="khuyen">Phiên bản ${version}</p>
+    <p class="made">Made with ${heart} by <a href="https://duydev.io.vn" data-link="author">Trần Nhật Duy</a></p>
+    <p><a href="https://github.com/duydev/lucky-altar" data-link="source">Mã nguồn trên GitHub</a></p>
+    <p class="fail" role="alert"></p>
+    <p><button data-update-check>Kiểm tra cập nhật</button></p>
+    <p class="khuyen" role="status" data-update-status></p>
+  </div>`);
+}
+
+/** Links open in the user's browser; the widget itself must never navigate away. */
+async function followLink(event) {
+  const link = event.target.closest('[data-link]');
+  if (!link) return;
+  event.preventDefault();
+  try {
+    await call('open_link', { name: link.dataset.link });
+  } catch {
+    $('.fail', dialogBody).textContent = `Không mở được trình duyệt. Địa chỉ: ${link.href}`;
+  }
+}
+
+const OPTION_COMMANDS = {
+  pinned: 'set_pinned',
+  autostart: 'set_autostart',
+  updates: 'set_check_updates',
+};
+
 async function changeOption({ target }) {
-  const command = { pinned: 'set_pinned', autostart: 'set_autostart' }[target.dataset.opt];
+  const command = OPTION_COMMANDS[target.dataset.opt];
   if (!command) return;
   const error = $('.fail', dialogBody);
   error.textContent = '';
@@ -102,6 +141,11 @@ export const desktop = {
     root.addEventListener('pointerleave', () => (hovered = false));
     enableDragging();
     dialogBody.addEventListener('change', changeOption);
+    dialogBody.addEventListener('click', followLink);
+    dialogBody.addEventListener('auxclick', followLink); // middle click
+    dialogBody.addEventListener('click', (event) => {
+      if (event.target.closest('[data-about]')) openAbout();
+    });
     addEventListener('contextmenu', (event) => {
       event.preventDefault();
       if (!isDialogOpen()) openSettings();
@@ -109,6 +153,8 @@ export const desktop = {
     // Sent by src-tauri/src/window.rs.
     addEventListener('desktop:settings-changed', (event) => applySettings(event.detail));
     addEventListener('desktop:open-settings', openSettings);
+    addEventListener('desktop:open-about', openAbout);
+    startUpdateChecks(() => checkUpdates, closeDialog);
     addEventListener('resize', fit);
     fit();
     call('get_settings').then(applySettings);

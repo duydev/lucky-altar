@@ -45,6 +45,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &checks.transparent,
             &checks.autostart,
             &item("settings", "Cài đặt…")?,
+            &item("about", "Giới thiệu…")?,
             &PredefinedMenuItem::separator(app)?,
             &item("quit", "Thoát")?,
         ],
@@ -87,6 +88,10 @@ fn on_menu(app: &AppHandle, id: &str) {
         "settings" => {
             window::show(app);
             window::send(app, "desktop:open-settings", &());
+        }
+        "about" => {
+            window::show(app);
+            window::send(app, "desktop:open-about", &());
         }
         "quit" => app.exit(0),
         _ => {}

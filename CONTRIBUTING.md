@@ -24,6 +24,10 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
+Khi gửi đóng góp, bạn đồng ý phát hành phần đó theo [giấy phép MIT](LICENSE) của dự án và tuân theo [quy tắc ứng xử](CODE_OF_CONDUCT.md).
+
+Thay đổi người chơi nhìn thấy được thì ghi một dòng vào mục Unreleased của [CHANGELOG.md](CHANGELOG.md).
+
 ## Quy ước
 
 - Chữ người chơi nhìn thấy: tiếng Việt đời thường, nhẹ nhàng, ai đọc cũng hiểu. Không giễu cợt tín ngưỡng.

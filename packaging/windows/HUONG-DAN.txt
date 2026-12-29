@@ -11,6 +11,10 @@ Nếu không mở được: máy có thể thiếu Microsoft Edge WebView2 Runti
 (Windows 11 và đa số máy Windows 10 đã có sẵn). Tải tại trang chính thức:
 https://developer.microsoft.com/microsoft-edge/webview2/
 
+CẬP NHẬT
+App tự báo khi có bản mới. Bản giải nén này cần tải và chép đè bằng tay; muốn tự
+cập nhật thì dùng bản cài đặt (file setup.exe).
+
 CÁCH DÙNG
 - Kéo: nắm chỗ nào trên bàn thờ cũng được.
 - Đưa chuột vào để hiện hàng nút: ghim, đổi cỡ, ẩn...

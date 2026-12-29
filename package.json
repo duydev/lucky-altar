@@ -13,7 +13,9 @@
     "test": "node --test",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "check": "prettier --check . && eslint . && node --test"
+    "check": "prettier --check . && eslint . && node tools/version.js check && node --test",
+    "version:bump": "node tools/version.js bump",
+    "version:check": "node tools/version.js check"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

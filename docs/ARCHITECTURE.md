@@ -33,9 +33,12 @@ Styles follow the same split: `base.css`, `web.css`, `desktop.css`.
 | `settings.rs` | Pin, transparency, size and position, saved as JSON |
 | `window.rs`   | Placing and resizing the window                     |
 | `tray.rs`     | Tray icon and menu                                  |
+| `updater.rs`  | Finding and installing new versions                 |
 | `commands.rs` | Functions the page can call                         |
 
 Rust owns the window settings. The page asks for a change through a command; Rust applies it and sends a `desktop:settings-changed` event. The tray, the pin button and the settings dialog therefore always agree. Start at login is the exception: it is read from the system each time, because it can be changed elsewhere.
+
+Updates come from `latest.json` in the newest GitHub Release, written by `tools/update-manifest.js`. The page asks Rust to look once a day, unless the player turned that off. Packages are only installed if their signature matches the public key in `tauri.conf.json`.
 
 `HUD_HEIGHT` exists in both `window.rs` and `platform/desktop.js` and must match.
 

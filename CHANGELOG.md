@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.1.0
+Mọi thay đổi đáng chú ý được ghi ở đây, theo [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Số phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
+
+Thay đổi mới ghi vào mục Unreleased. Phần này được hiện cho người dùng khi app báo có bản mới, nên hãy viết ngắn gọn, dễ hiểu.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-29
 
 - Bản web: thắp nhang, gõ mõ, lạy, xin quẻ, châm trà, cóc ngậm tiền, cửa hàng, sổ công đức.
-- Bản desktop: cửa sổ nổi trong suốt, luôn nổi trên cùng, khay hệ thống, khởi động cùng máy.
+- Bản desktop: cửa sổ nổi trong suốt, luôn nổi trên cùng, khay hệ thống, khởi động cùng máy, bảng giới thiệu.
+- Bản desktop tự tìm và cài bản mới.
+
+[Unreleased]: https://github.com/duydev/lucky-altar/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/duydev/lucky-altar/releases/tag/v0.1.0

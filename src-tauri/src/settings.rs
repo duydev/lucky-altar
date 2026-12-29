@@ -13,6 +13,8 @@ pub struct Settings {
     /// Always on top.
     pub pinned: bool,
     pub transparent: bool,
+    /// Look for new versions once a day.
+    pub check_updates: bool,
     pub scale: f64,
     /// Top-left corner in physical pixels. `None` until the window is first moved.
     pub pos: Option<(i32, i32)>,
@@ -23,6 +25,7 @@ impl Default for Settings {
         Self {
             pinned: true,
             transparent: true,
+            check_updates: true,
             scale: 1.0,
             pos: None,
         }
